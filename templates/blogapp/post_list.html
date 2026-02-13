@@ -1,0 +1,16 @@
+<h2>My Posts</h2>
+
+<a href="{% url 'create_post' %}">➕ Create Post</a>
+<hr>
+
+{% for post in posts %}
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.content }}</p>
+
+    <a href="{% url 'edit_post' post.id %}">✏️ Edit</a>
+    <a href="{% url 'delete_post' post.id %}"
+       onclick="return confirm('Are you sure?')">🗑 Delete</a>
+    <hr>
+{% empty %}
+    <p>No posts found.</p>
+{% endfor %}
